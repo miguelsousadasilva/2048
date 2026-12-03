@@ -83,20 +83,25 @@ public class G2048{
   }
   public static void nuevoNumero(int [][] tablero){
     Random ra= new Random();
-    boolean ocupado;
-    do{
-      ocupado = false;
-      int x=ra.nexInt(4);
-      int y=ra.nexInt(4);
-      if(tablero[x][y]==0){
-        int v=ra.nexInt(10);
-        if(v==0)
-          tablero[x][y]=4;
-        else
-          tablero[x][y]=2;
-      }else{
-        ocupado=true;
-    }while(ocupada);
+    boolean ocupado=true;
+    for(int i=0;i<tablero.length;i++)
+      for(int j=0;j<tablero[i].length;j++)
+        if(tablero[i][j]==0)
+          ocupado false;
+    if(!ocupado)
+      do{
+        ocupado = false;
+        int x=ra.nexInt(4);
+        int y=ra.nexInt(4);
+        if(tablero[x][y]==0){
+          int v=ra.nexInt(10);
+          if(v==0)
+            tablero[x][y]=4;
+          else
+            tablero[x][y]=2;
+        }else{
+          ocupado=true;
+      }while(ocupada);
   }
   public static String imput(){
     Scanner sc= new Scanner(System.in);
