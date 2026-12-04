@@ -69,16 +69,9 @@ public class G2048{
       for(int i=0;i<giros;i++){
         int [][] tableroAux = arraysAux(tablero);
         for(int j=0;j<4;j++){
-          tableroAux[0][4-(j+1)]=tablero[j][0];
-        }
-        for(int j=0;j<4;j++){
-          tableroAux[1][4-(j+1)]=tablero[j][1];
-        }
-        for(int j=0;j<4;j++){
-          tableroAux[2][4-(j+1)]=tablero[j][2];
-        }
-        for(int j=0;j<4;j++){
-          tableroAux[3][4-(j+1)]=tablero[j][3];
+          for(int k=0;k<4;k++){
+            tableroAux[j][4-(k+1)]=tablero[k][j];
+          }
         }
         for(int j=0;j<tablero.length;j++)
           for(int k=0;k<tablero[i].length;k++)
@@ -189,7 +182,7 @@ public class G2048{
     }
     for(int i = 0; i<40; i++)
       System.out.println();
-    System.out.println("                  puntuacion: "+puntos);
+    System.out.println("            puntuacion: "+puntos);
     System.out.println();
     System.out.println(" ______  ______  ______  ______ ");
     System.out.println("|      ||      ||      ||      |");
