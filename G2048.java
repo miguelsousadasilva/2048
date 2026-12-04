@@ -17,24 +17,92 @@ public class G2048{
   }
   public static int movimiento(int [][] tablero, String imput){
     int puntos=0;
-     switch(imput){
+    int a;
+    int b;
+    ind d;
+    switch(imput){
       case "w":
-         for(int i = 0; i < tablero.length;i++)
-           
-           
+        a=0;
+        b=0;
+        d=1;
       break;
       case "s":
-         
+        a=3;
+        b=3;
+        d=-1;
       break;
       case "a":
-         
+        a=3;
+        b=0;
+        d=-1;
       break;
       case "d":
-         
+        a=0;
+        b=3;
+        d=1;
       break;
-    
+    if(imput="w"||imput="s"){
+      for(int i=b;i>-1&&i<4;i+=d){
+        for(int j=0;j<1;j++){
+          sumado=false;
+          int aux=a+(3*d);
+          do{
+            if(a==aux)
+              sumado=true;
+            else if(tablero[a][b]==0)
+              a+=d;
+            else if(tablero[a][b]==tablero[a+d][b])
+              tablero[a][b]==tablero[a][b]*2;
+              tablero[a+d][b]=0;
+              a+=d;
+              puntos+=tablero[a][b];
+              sumado=true;
+          }while(!sumado);
+        }
+        for(int k=aux-(3*d);k>-1 && k<4; k+=d){
+          int kAux=k+d;
+          while(tablero[k][b]==0 && kAux<=aux){
+            if(tablero[kAux][b]!=0){
+              tablero[k][b]=tablero[kAux][b];
+              tablero[kAux][b]=0;
+            }else
+              kAux+d;
+          }
+        }
+      }
+    }else{
+      for(int i=a;i>-1&&i<4;i+=d){
+        for(int j=0;j<1;j++){
+          sumado=false;
+          int aux=b+(3*d);
+          do{
+            if(b==aux)
+              sumado=true;
+            else if(tablero[b][a]==0)
+              b+=d;
+            else if(tablero[b][a]==tablero[b][a+d])
+              tablero[b][a]==tablero[b][a]*2;
+              tablero[b][a+d]=0;
+              b+=d;
+              puntos+=tablero[b][a];
+              sumado=true;
+          }while(!sumado);
+        }
+        for(int k=aux-(3*d);k>-1 && k<4; k+=d){
+          int kAux=k+d;
+          while(tablero[a][k]==0 && kAux<=aux){
+            if(tablero[a][kAux]!=0){
+              tablero[a][k]=tablero[a][kAux];
+              tablero[a][kAux]=0;
+            }else
+              kAux+d;
+          }
+        }
+      }
+    }
     return puntos;
   }
+    
   public static boolean partidaTerminada(int [][] tablero){
     int [][] tableroAux = new int [4][4];
     for(int i=0;i<tablero.length;i++)
@@ -43,16 +111,16 @@ public class G2048{
           return false;
         else
           tableroAux[i][j]=tablero[i][j];
-    if(movimiento(tableroAux,"w")==0)
-      return true;
-    else if(movimiento(tableroAux,"a")==0)
-      return true;
-    else if(movimiento(tableroAux,"s")==0)
-      return true;
-    else if(movimiento(tableroAux,"d")==0)
-      return true;
-    else
+    if(movimiento(tableroAux,"w")!=0)
       return false;
+    else if(movimiento(tableroAux,"a")!=0)
+      return false;
+    else if(movimiento(tableroAux,"s")!=0)
+      return false;
+    else if(movimiento(tableroAux,"d")!=0)
+      return false;
+    else
+      return true;
   }
   public static void mostrarTablero(int [][] tablero, int puntuacion){
     
