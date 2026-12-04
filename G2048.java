@@ -4,21 +4,28 @@ import java.util.Random;
 public class G2048{
   public static void main(String[]Args){
     game();
+    
   }
   public static void game(){
     int [][] tablero = new int [4][4];
+    int estado=0;
     nuevoNumero(tablero);
     nuevoNumero(tablero);
     int puntuacion=0;
     boolean [] meta = new boolean [1];
+
     do{
-      mostrarTablero(tablero,puntuacion,meta);
+      mostrarTablero(tablero,puntuacion,estado);
       int [][] tableroAux = arraysAux(tablero);
       puntuacion+=movimiento(tablero,imput());
       if(!arraysIguales(tablero,tableroAux))
         nuevoNumero(tablero);
     }while(!partidaTerminada(tablero)||victoriaContinua(tablero,meta));
-    mostrarTablero(tablero,puntuacion,meta);
+    if(meta[0])
+      estado=-1;
+    else
+      estado=1;
+    mostrarTablero(tablero,puntuacion,estado);
   }
   public static boolean victoriaContinua(int [][] tablero, boolean [] meta){
     for(int i=0;i<tablero.length;i++)
@@ -97,9 +104,9 @@ public class G2048{
     girarTablero(tablero, giros);
       int aux;
       for(int i=0;i<4;i++){
-        for(int j=0;j<1;j++){
+        for(int j=0;j<2;j++){
           boolean sumado=false;
-          aux=0;
+          aux=j;
           do{
             if(aux==3)
               sumado=true;
@@ -161,7 +168,7 @@ public class G2048{
     else
       return true;
   }
-  public static void mostrarTablero(int [][] tablero, int puntuacion, boolean [] meta){
+  public static void mostrarTablero(int [][] tablero, int puntuacion, int estado){
     
     String puntos = String.format("%07d", puntuacion);
     String [][] tableroS = new String[4][4];
@@ -198,14 +205,15 @@ public class G2048{
     System.out.println("|      ||      ||      ||      |");
     System.out.println("|"+tableroS[3][0]+"|"+"|"+tableroS[3][1]+"|"+"|"+tableroS[3][2]+"|"+"|"+tableroS[3][3]+"|");
     System.out.println("|______||______||______||______|");
-    if(!partidaTerminada(tablero)||victoriaContinua(tablero,meta)){
+    if(estado==0){
       System.out.println("W,A,S,D para mover ENTER para confirmar");
-    }else if(partidaTerminada(tablero)){
+    }else if(estado==-1){
      System.out.println();
      System.out.println("         HAS PERDIDO");
-    }
-      
-      
+    }else if(estado==1){
+     System.out.println();
+     System.out.println("         HAS ABANDONADO");
+    }  
   }
   public static void nuevoNumero(int [][] tablero){
     Random ra= new Random();
