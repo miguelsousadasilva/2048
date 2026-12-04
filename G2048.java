@@ -10,96 +10,144 @@ public class G2048{
     nuevoNumero(tablero);
     nuevoNumero(tablero);
     int puntuacion=0;
+    boolean [] meta = new boolean [1];
     do{
-    mostrarTablero(tablero,puntuacion);
-    movimiento(tablero,imput);
-    }(partidaTerminada(tablero));
+      mostrarTablero(tablero,puntuacion);
+      int [][] tableroAux = arraysAux(tablero);
+      puntuacion+=movimiento(tablero,imput());
+      if(!arraysIguales(tablero,tableroAux))
+        nuevoNumero(tablero);
+    }while(!partidaTerminada(tablero)||victoriaContinua(tablero,meta));
+    for(int i = 0; i<40; i++)
+      System.out.println();
+    System.out.println("     HAS PERDIDO");
+  }
+  public static boolean victoriaContinua(int [][] tablero, boolean [] meta){
+    for(int i=0;i<tablero.length;i++)
+      for(int j=0;j<tablero[i].length;j++)
+        if(tablero[i][j]==2048 && !meta[0]){
+          boolean invalido=false;
+          do{
+            for(int k = 0; k<40; k++)
+              System.out.println();
+            System.out.println("      HAS GANADO");
+            System.out.println("     CONTINUAR (W)");
+            System.out.println("     ABANDONAR (A)");
+            switch(imput()){
+              case "w":
+                meta[0]=true;
+                return true;
+              case "a":
+                return false;
+              default:
+                invalido=true;
+              break;
+            }
+          }while(invalido);
+        }
+    return false;
+  }
+
+  public static int [][] arraysAux(int [][] tablero){
+    int [][] tableroAux = new int [4][4];
+    for(int i=0;i<tablero.length;i++)
+      for(int j=0;j<tablero[i].length;j++)
+        tableroAux[i][j]=tablero[i][j];
+    return tableroAux;
+  }
+
+  public static boolean arraysIguales(int [][] tablero,int [][] tableroAux){
+    for(int i=0;i<tablero.length;i++)
+      for(int j=0;j<tablero[i].length;j++)
+        if(tablero[i][j]!=tableroAux[i][j])
+          return false;
+    return true;
+  }
+
+  public static void girarTablero(int [][] tablero, int giros){
+    if(giros<4 && giros>0)
+      for(int i=0;i<giros;i++){
+        int [][] tableroAux = arraysAux(tablero);
+        for(int j=0;j<4;j++){
+          tableroAux[0][4-(j+1)]=tablero[j][0];
+        }
+        for(int j=0;j<4;j++){
+          tableroAux[1][4-(j+1)]=tablero[j][1];
+        }
+        for(int j=0;j<4;j++){
+          tableroAux[2][4-(j+1)]=tablero[j][2];
+        }
+        for(int j=0;j<4;j++){
+          tableroAux[3][4-(j+1)]=tablero[j][3];
+        }
+        for(int j=0;j<tablero.length;j++)
+          for(int k=0;k<tablero[i].length;k++)
+            tablero[j][k]=tableroAux[j][k];
+      }
+
   }
   public static int movimiento(int [][] tablero, String imput){
     int puntos=0;
-    int a;
-    int b;
-    ind d;
+    int giros=0;
     switch(imput){
       case "w":
-        a=0;
-        b=0;
-        d=1;
-      break;
-      case "s":
-        a=3;
-        b=3;
-        d=-1;
+       giros=0;
       break;
       case "a":
-        a=3;
-        b=0;
-        d=-1;
+        giros=1;
+      break;
+      case "s":
+        giros=2;
       break;
       case "d":
-        a=0;
-        b=3;
-        d=1;
+        giros=3;
       break;
-    if(imput="w"||imput="s"){
-      for(int i=b;i>-1&&i<4;i+=d){
-        for(int j=0;j<1;j++){
-          sumado=false;
-          int aux=a+(3*d);
-          do{
-            if(a==aux)
-              sumado=true;
-            else if(tablero[a][b]==0)
-              a+=d;
-            else if(tablero[a][b]==tablero[a+d][b])
-              tablero[a][b]==tablero[a][b]*2;
-              tablero[a+d][b]=0;
-              a+=d;
-              puntos+=tablero[a][b];
-              sumado=true;
-          }while(!sumado);
-        }
-        for(int k=aux-(3*d);k>-1 && k<4; k+=d){
-          int kAux=k+d;
-          while(tablero[k][b]==0 && kAux<=aux){
-            if(tablero[kAux][b]!=0){
-              tablero[k][b]=tablero[kAux][b];
-              tablero[kAux][b]=0;
-            }else
-              kAux+d;
-          }
-        }
-      }
-    }else{
-      for(int i=a;i>-1&&i<4;i+=d){
-        for(int j=0;j<1;j++){
-          sumado=false;
-          int aux=b+(3*d);
-          do{
-            if(b==aux)
-              sumado=true;
-            else if(tablero[b][a]==0)
-              b+=d;
-            else if(tablero[b][a]==tablero[b][a+d])
-              tablero[b][a]==tablero[b][a]*2;
-              tablero[b][a+d]=0;
-              b+=d;
-              puntos+=tablero[b][a];
-              sumado=true;
-          }while(!sumado);
-        }
-        for(int k=aux-(3*d);k>-1 && k<4; k+=d){
-          int kAux=k+d;
-          while(tablero[a][k]==0 && kAux<=aux){
-            if(tablero[a][kAux]!=0){
-              tablero[a][k]=tablero[a][kAux];
-              tablero[a][kAux]=0;
-            }else
-              kAux+d;
-          }
-        }
-      }
     }
+    girarTablero(tablero, giros);
+      int aux;
+      for(int i=0;i<4;i++){
+        for(int j=0;j<1;j++){
+          boolean sumado=false;
+          aux=0;
+          do{
+            if(aux==3)
+              sumado=true;
+            else if(tablero[aux][i]==0){
+              aux++;
+            }else if(tablero[aux][i]==tablero[aux+1][i]){
+              tablero[aux][i]=tablero[aux][i]*2;
+              tablero[aux+1][i]=0;
+              puntos+=tablero[aux][i];
+              aux++;
+              sumado=true;
+            }else if(aux+2<=3&&tablero[aux+1][i]==0&&(tablero[aux][i]==tablero[aux+2][i])){
+              tablero[aux][i]=tablero[aux][i]*2;
+              tablero[aux+2][i]=0;
+              puntos+=tablero[aux][i];
+              aux++;
+              sumado=true;
+            }else if(aux+3<=3&&tablero[aux+1][i]==0&&tablero[aux+2][i]==0&&(tablero[aux][i]==tablero[aux+3][i])){
+              tablero[aux][i]=tablero[aux][i]*2;
+              tablero[aux+3][i]=0;
+              puntos+=tablero[aux][i];
+              aux++;
+              sumado=true;
+            }else
+              aux++;
+          }while(!sumado);
+        }
+        for(int j=0;j<4; j++){
+          aux=j+1;
+          while(tablero[j][i]==0 && aux<=3){
+            if(tablero[aux][i]!=0){
+              tablero[j][i]=tablero[aux][i];
+              tablero[aux][i]=0;
+            }else
+              aux++;
+          }
+        }
+      }
+    girarTablero(tablero, (giros-4)*-1);
     return puntos;
   }
     
@@ -143,10 +191,22 @@ public class G2048{
       System.out.println();
     System.out.println("                  puntuacion: "+puntos);
     System.out.println();
-    System.out.println("["+tableroS[0][0]+"]"+"["+tableroS[0][1]+"]"+"["+tableroS[0][2]+"]"+"["+tableroS[0][3]+"]");
-    System.out.println("["+tableroS[1][0]+"]"+"["+tableroS[1][1]+"]"+"["+tableroS[1][2]+"]"+"["+tableroS[1][3]+"]");
-    System.out.println("["+tableroS[2][0]+"]"+"["+tableroS[2][1]+"]"+"["+tableroS[2][2]+"]"+"["+tableroS[2][3]+"]");
-    System.out.println("["+tableroS[3][0]+"]"+"["+tableroS[3][1]+"]"+"["+tableroS[3][2]+"]"+"["+tableroS[3][3]+"]");
+    System.out.println(" ______  ______  ______  ______ ");
+    System.out.println("|      ||      ||      ||      |");
+    System.out.println("|"+tableroS[0][0]+"|"+"|"+tableroS[0][1]+"|"+"|"+tableroS[0][2]+"|"+"|"+tableroS[0][3]+"|");
+    System.out.println("|______||______||______||______|");
+    System.out.println(" ______  ______  ______  ______ ");
+    System.out.println("|      ||      ||      ||      |");
+    System.out.println("|"+tableroS[1][0]+"|"+"|"+tableroS[1][1]+"|"+"|"+tableroS[1][2]+"|"+"|"+tableroS[1][3]+"|");
+    System.out.println("|______||______||______||______|");
+    System.out.println(" ______  ______  ______  ______ ");
+    System.out.println("|      ||      ||      ||      |");
+    System.out.println("|"+tableroS[2][0]+"|"+"|"+tableroS[2][1]+"|"+"|"+tableroS[2][2]+"|"+"|"+tableroS[2][3]+"|");
+    System.out.println("|______||______||______||______|");
+    System.out.println(" ______  ______  ______  ______ ");
+    System.out.println("|      ||      ||      ||      |");
+    System.out.println("|"+tableroS[3][0]+"|"+"|"+tableroS[3][1]+"|"+"|"+tableroS[3][2]+"|"+"|"+tableroS[3][3]+"|");
+    System.out.println("|______||______||______||______|");
     System.out.println("W,A,S,D para mover ENTER para confirmar");
   }
   public static void nuevoNumero(int [][] tablero){
@@ -162,20 +222,21 @@ public class G2048{
         for(int j=0;j<tablero[i].length;j++)
           if(tablero[i][j]==0){
             if(contador==0){
-              int v=ra.nexInt(10);
+              int v=ra.nextInt(10);
               if(v==0)
-                tablero[x][y]=4;
+                tablero[i][j]=4;
               else
-                tablero[x][y]=2;
+                tablero[i][j]=2;
             }
             contador--;
           }
   }
   public static String imput(){
     Scanner sc= new Scanner(System.in);
+    String imp="";
     do{
       imp=sc.nextLine();
-    }while(!imp.matches("[WASD]"));
+    }while(!imp.matches("[wasd]"));
     return imp;
   } 
 }
