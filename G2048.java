@@ -12,15 +12,13 @@ public class G2048{
     int puntuacion=0;
     boolean [] meta = new boolean [1];
     do{
-      mostrarTablero(tablero,puntuacion);
+      mostrarTablero(tablero,puntuacion,meta);
       int [][] tableroAux = arraysAux(tablero);
       puntuacion+=movimiento(tablero,imput());
       if(!arraysIguales(tablero,tableroAux))
         nuevoNumero(tablero);
     }while(!partidaTerminada(tablero)||victoriaContinua(tablero,meta));
-    for(int i = 0; i<40; i++)
-      System.out.println();
-    System.out.println("     HAS PERDIDO");
+    mostrarTablero(tablero,puntuacion,meta);
   }
   public static boolean victoriaContinua(int [][] tablero, boolean [] meta){
     for(int i=0;i<tablero.length;i++)
@@ -163,7 +161,7 @@ public class G2048{
     else
       return true;
   }
-  public static void mostrarTablero(int [][] tablero, int puntuacion){
+  public static void mostrarTablero(int [][] tablero, int puntuacion, boolean [] meta){
     
     String puntos = String.format("%07d", puntuacion);
     String [][] tableroS = new String[4][4];
@@ -200,7 +198,14 @@ public class G2048{
     System.out.println("|      ||      ||      ||      |");
     System.out.println("|"+tableroS[3][0]+"|"+"|"+tableroS[3][1]+"|"+"|"+tableroS[3][2]+"|"+"|"+tableroS[3][3]+"|");
     System.out.println("|______||______||______||______|");
-    System.out.println("W,A,S,D para mover ENTER para confirmar");
+    if(!partidaTerminada(tablero)||victoriaContinua(tablero,meta)){
+      System.out.println("W,A,S,D para mover ENTER para confirmar");
+    }else if(partidaTerminada(tablero)){
+     System.out.println();
+     System.out.println("         HAS PERDIDO");
+    }
+      
+      
   }
   public static void nuevoNumero(int [][] tablero){
     Random ra= new Random();
