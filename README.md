@@ -121,7 +121,7 @@ El método `movimiento` solo sabe mover **hacia arriba**. Para las otras tres di
 | `s` | 2 | 2 |
 | `d` | 3 | 1 |
 
-El número de giros para volver es `4 - giros`. `girarTablero` copia el tablero en una matriz auxiliar y coloca cada casilla en su nueva posición.
+El número de giros para volver es `4 - giros` o `(giros-4)*-1` . `girarTablero` copia el tablero en una matriz auxiliar y coloca cada casilla en su nueva posición.
 
 ### Fundir y compactar una columna
 
