@@ -2,13 +2,22 @@
 
 Juego del 2048 para la terminal, escrito en Java. Se juega hasta ganar (con opción de seguir) o hasta perder. Está hecho con programación estructurada: métodos, matrices y arrays.
 
+## Dificultad percibida
+
+**12/20  ▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱▱▱▱  profundidad 3/7 · conceptos 9/13** 
+
+Puntuación autopercibida de 1 a 20. La asigno yo según mi nivel en el momento de hacer el proyecto, así que no es una medida objetiva: el mismo proyecto me puntuaría distinto en otro momento. Se compone de dos partes:
+
+│ **Profundidad (de 1 a 7):** la extensión del trabajo, es decir, cuánto hay que construir. Todo proyecto tiene algo de extensión, por lo que el mínimo es 1. El 7 es la mayor extensión de trabajo que puedo abarcar en el momento en que lo hago.  
+│ **Conceptos (de 0 a 13):** la distancia entre lo que sé y lo que necesito para hacer el proyecto. Valoro el conjunto de conceptos necesarios según lo lejos que están de mi nivel actual. Un concepto que ya domino y sé aplicar al instante cuenta 0. Un concepto que no conozco nunca cuenta 0 y suelen partir del 5, aunque sea obvio, tengo que alcanzarlo, y la puntuación sube cuanto más lejos está. El 13 representa conceptos que no puedo alcanzar con mi nivel, algo que impediría terminar el proyecto, así que un proyecto terminado nunca llega a esa puntuación.  
+  
 ## Cómo se juega
 
-- Mueve las fichas con `w` (arriba), `a` (izquierda), `s` (abajo) y `d` (derecha), y confirma con Enter. Solo se aceptan letras minúsculas; cualquier otra entrada se ignora y el programa sigue esperando.
-- Al mover, todas las fichas se deslizan hacia ese lado. Si dos fichas iguales chocan, se funden en una de doble valor y ese valor se suma a la puntuación. Una ficha solo se funde una vez por movimiento.
-- Cada movimiento que cambia el tablero añade una ficha nueva en una casilla vacía: un 2 en 9 de cada 10 ocasiones y un 4 en 1 de cada 10. Si el movimiento no cambia nada, no aparece ficha.
-- Al llegar a 2048 sale una pantalla de victoria: `w` para continuar jugando o `a` para abandonar.
-- La partida termina con "HAS PERDIDO" cuando no quedan casillas vacías ni fusiones posibles, o con "HAS ABANDONADO" si se abandona desde la pantalla de victoria mientras aún quedan movimientos posibles. Si el tablero ya no tiene movimientos, se muestra "HAS PERDIDO" aunque se abandone.
+│ Mueve las fichas con `w` (arriba), `a` (izquierda), `s` (abajo) y `d` (derecha), y confirma con Enter. Solo se aceptan letras minúsculas; cualquier otra entrada se ignora y el programa sigue esperando.  
+│ Al mover, todas las fichas se deslizan hacia ese lado. Si dos fichas iguales chocan, se funden en una de doble valor y ese valor se suma a la puntuación. Una ficha solo se funde una vez por movimiento.  
+│ Cada movimiento que cambia el tablero añade una ficha nueva en una casilla vacía: un 2 en 9 de cada 10 ocasiones y un 4 en 1 de cada 10. Si el movimiento no cambia nada, no aparece ficha.  
+│ Al llegar a 2048 sale una pantalla de victoria: `w` para continuar jugando o `a` para abandonar.  
+│ La partida termina con "HAS PERDIDO" cuando no quedan casillas vacías ni fusiones posibles, o con "HAS ABANDONADO" si se abandona desde la pantalla de victoria mientras aún quedan movimientos posibles. Si el tablero ya no tiene movimientos, se muestra "HAS PERDIDO" aunque se abandone.  
 
 ## Cómo ejecutarlo
 
@@ -170,15 +179,15 @@ Los métodos que calculan (`arraysAux`, `arraysIguales`, `girarTablero`, `movimi
 
 ## Limitaciones y próximos pasos
 
-- Cada ejecución es una sola partida: no hay menú, no se puede jugar otra vez sin volver a lanzar el programa y no se guardan récords.
-- Solo se aceptan teclas en minúscula y el programa no avisa cuando rechaza una entrada.
-- `mostrarTablero` solo contempla fichas de hasta cuatro cifras. Con una ficha de cinco cifras (a partir de 16384, solo posible si se continúa después de ganar) se mostraría `null`.
-- `victoriaContinua` muestra pantalla, lee del teclado y decide, así que la lógica de la partida no queda del todo separada de la interfaz.
-- Las tres ramas que fusionan fichas con huecos de por medio se podrían evitar compactando la columna antes de fundir.
-- Se crea un `Scanner` nuevo en cada lectura; lo correcto sería uno solo compartido.
-- Dos banderas compartidas mediante arrays de un elemento: con una arquitectura distinta no harían falta.
-- Faltan pruebas automáticas del movimiento y del fin de partida.
-- Versión con interfaz gráfica reutilizando la lógica.
+│ Cada ejecución es una sola partida: no hay menú, no se puede jugar otra vez sin volver a lanzar el programa y no se guardan récords.  
+│ Solo se aceptan teclas en minúscula y el programa no avisa cuando rechaza una entrada.  
+│ `mostrarTablero` solo contempla fichas de hasta cuatro cifras. Con una ficha de cinco cifras (a partir de 16384, solo posible si se continúa después de ganar) se mostraría `null`.  
+│ `victoriaContinua` muestra pantalla, lee del teclado y decide, así que la lógica de la partida no queda del todo separada de la interfaz.  
+│ Las tres ramas que fusionan fichas con huecos de por medio se podrían evitar compactando la columna antes de fundir.  
+│ Se crea un `Scanner` nuevo en cada lectura; lo correcto sería uno solo compartido.  
+│ Dos banderas compartidas mediante arrays de un elemento: con una arquitectura distinta no harían falta.  
+│ Faltan pruebas automáticas del movimiento y del fin de partida.  
+│ Versión con interfaz gráfica reutilizando la lógica.  
 
 ## Conceptos, recursos y aprendizajes incorporados
 
@@ -186,27 +195,27 @@ Este apartado recoge tanto recursos de Java que ya conocía pero no he puesto en
 
 ### Importaciones y librerías
 
-- **`java.util.Random`**: `nextInt(límite)` para elegir una casilla vacía al azar y para decidir si la ficha nueva es un 2 o un 4.
+│ **`java.util.Random`**: `nextInt(límite)` para elegir una casilla vacía al azar y para decidir si la ficha nueva es un 2 o un 4.  
 
 ### Fundamentos de Java
 
-- **Matrices (arrays bidimensionales)**: el tablero (`int[][]`) y su representación en texto (`String[][]`), recorridos con bucles anidados.
-- **Copia de matrices elemento a elemento**: `arraysAux` crea una matriz nueva en lugar de copiar la referencia, para poder comparar el tablero antes y después de mover.
-- **`switch` sobre `String`**: traducir la tecla pulsada al número de giros, y decidir qué hacer en la pantalla de victoria.
-- **Expresiones regulares** (`String.matches`): validar la entrada con `[wasd]`.
-- **Formato de cadenas** (`String.format("%07d", ...)`): puntuación con ceros a la izquierda.
-- **Arrays de un elemento como variables compartidas**: `meta` y `estado` se pueden consultar y modificar desde varios métodos sin devolverlos.
-- **Evaluación en cortocircuito (`||`, `&&`)**: en la condición del bucle principal, el orden de los operandos decide si se muestra la pantalla de victoria.
+│ **Matrices (arrays bidimensionales)**: el tablero (`int[][]`) y su representación en texto (`String[][]`), recorridos con bucles anidados.  
+│ **Copia de matrices elemento a elemento**: `arraysAux` crea una matriz nueva en lugar de copiar la referencia, para poder comparar el tablero antes y después de mover.  
+│ **`switch` sobre `String`**: traducir la tecla pulsada al número de giros, y decidir qué hacer en la pantalla de victoria.  
+│ **Expresiones regulares** (`String.matches`): validar la entrada con `[wasd]`.  
+│ **Formato de cadenas** (`String.format("%07d", ...)`): puntuación con ceros a la izquierda.  
+│ **Arrays de un elemento como variables compartidas**: `meta` y `estado` se pueden consultar y modificar desde varios métodos sin devolverlos.  
+│ **Evaluación en cortocircuito (`||`, `&&`)**: en la condición del bucle principal, el orden de los operandos decide si se muestra la pantalla de victoria.  
 
 ### Algoritmos y técnicas de programación
 
-- **Reducción del problema por transformación**: en lugar de programar las cuatro direcciones, se programa una y se gira el tablero.
-- **Rotación de una matriz 90°**: reasignación de índices a una matriz auxiliar.
-- **Fusión de fichas por pasadas y compactación**: recorrido de cada columna saltando huecos y, después, empuje de las fichas.
-- **Simulación sobre copias**: comprobar el fin de partida y si un movimiento ha cambiado el tablero sin tener que deshacer nada.
-- **Selección uniforme de una casilla libre**: contar las vacías, elegir un índice al azar y recorrer hasta llegar a ella.
-- **Probabilidad con enteros**: `nextInt(10) == 0` para obtener un 10 % de fichas de valor 4.
-- **Acumulador**: la puntuación suma los puntos de cada fusión.
+│ **Reducción del problema por transformación**: en lugar de programar las cuatro direcciones, se programa una y se gira el tablero.  
+│ **Rotación de una matriz 90°**: reasignación de índices a una matriz auxiliar.  
+│ **Fusión de fichas por pasadas y compactación**: recorrido de cada columna saltando huecos y, después, empuje de las fichas.  
+│ **Simulación sobre copias**: comprobar el fin de partida y si un movimiento ha cambiado el tablero sin tener que deshacer nada.  
+│ **Selección uniforme de una casilla libre**: contar las vacías, elegir un índice al azar y recorrer hasta llegar a ella.  
+│ **Probabilidad con enteros**: `nextInt(10) == 0` para obtener un 10 % de fichas de valor 4.  
+│ **Acumulador**: la puntuación suma los puntos de cada fusión.  
 
 ### Decisiones de implementación
 
