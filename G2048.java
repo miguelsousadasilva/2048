@@ -8,29 +8,26 @@ public class G2048{
   }
   public static void game(){
     int [][] tablero = new int [4][4];
-    int estado=0;
-    nuevoNumero(tablero);
-    nuevoNumero(tablero);
+    int estado[]= {0};
     int puntuacion=0;
+    nuevoNumero(tablero);
+    nuevoNumero(tablero);
     boolean [] meta = new boolean [1];
-
     do{
       mostrarTablero(tablero,puntuacion,estado);
       int [][] tableroAux = arraysAux(tablero);
       puntuacion+=movimiento(tablero,imput());
       if(!arraysIguales(tablero,tableroAux))
         nuevoNumero(tablero);
-    }while(!partidaTerminada(tablero)||victoriaContinua(tablero,meta));
-    if(meta[0])
-      estado=-1;
-    else
-      estado=1;
+    }while((victoriaContinua(tablero,meta,estado)||!partidaTerminada(tablero))&&estado[0]!=1);
+    if(partidaTerminada(tablero))
+      estado[0]=-1;
     mostrarTablero(tablero,puntuacion,estado);
   }
-  public static boolean victoriaContinua(int [][] tablero, boolean [] meta){
+  public static boolean victoriaContinua(int [][] tablero, boolean [] meta, int [] estado){
     for(int i=0;i<tablero.length;i++)
       for(int j=0;j<tablero[i].length;j++)
-        if(tablero[i][j]==2048 && !meta[0]){
+        if(tablero[i][j]>=2048 && !meta[0]){
           boolean invalido=false;
           do{
             for(int k = 0; k<40; k++)
@@ -43,6 +40,7 @@ public class G2048{
                 meta[0]=true;
                 return true;
               case "a":
+                estado[0]=1;
                 return false;
               default:
                 invalido=true;
@@ -104,9 +102,9 @@ public class G2048{
     girarTablero(tablero, giros);
       int aux;
       for(int i=0;i<4;i++){
+        aux=0;
         for(int j=0;j<2;j++){
           boolean sumado=false;
-          aux=j;
           do{
             if(aux==3)
               sumado=true;
@@ -168,7 +166,7 @@ public class G2048{
     else
       return true;
   }
-  public static void mostrarTablero(int [][] tablero, int puntuacion, int estado){
+  public static void mostrarTablero(int [][] tablero, int puntuacion, int [] estado){
     
     String puntos = String.format("%07d", puntuacion);
     String [][] tableroS = new String[4][4];
@@ -205,12 +203,12 @@ public class G2048{
     System.out.println("|      ||      ||      ||      |");
     System.out.println("|"+tableroS[3][0]+"|"+"|"+tableroS[3][1]+"|"+"|"+tableroS[3][2]+"|"+"|"+tableroS[3][3]+"|");
     System.out.println("|______||______||______||______|");
-    if(estado==0){
+    if(estado[0]==0){
       System.out.println("W,A,S,D para mover ENTER para confirmar");
-    }else if(estado==-1){
+    }else if(estado[0]==-1){
      System.out.println();
      System.out.println("         HAS PERDIDO");
-    }else if(estado==1){
+    }else if(estado[0]==1){
      System.out.println();
      System.out.println("         HAS ABANDONADO");
     }  
