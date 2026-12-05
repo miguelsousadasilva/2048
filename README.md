@@ -112,7 +112,7 @@ El tablero es una matriz de 4x4 de enteros. Un `0` es una casilla vacía y cualq
 
 ### Una sola dirección y un tablero que gira
 
-El método `movimiento` solo sabe mover **hacia arriba**. Para las otras tres direcciones, gira el tablero, aplica el mismo movimiento y lo devuelve a su posición:
+El método `movimiento` solo sabe mover **hacia arriba**. Para las otras tres direcciones, gira el tablero en sentido horario, aplica el mismo movimiento y lo devuelve a su posición:
 
 | Tecla | Giros de 90° antes de mover | Giros para volver |
 |---|---|---|
