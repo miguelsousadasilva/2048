@@ -241,9 +241,9 @@ Empecé con cuatro bucles `for` distintos, uno por cada columna, y después los 
 
 La mayor dificultad de este proyecto fue plantear el movimiento. La primera versión intentaba cubrir todas las direcciones con variables que dependían de la esquina de partida, y cada nueva dirección complicaba más el código. Cuando vi que cada movimiento acababa necesitando su propia lógica, me di cuenta de que había que cambiar el planteamiento en lugar de seguir parcheándolo.
 
-### Metodología de aprendizaje y uso de inteligencia artificial
+### Metodología de aprendizaje y uso de IA
 
-Utilizo Claude como herramienta de aprendizaje y orientación durante el desarrollo de mis proyectos.
+Utilizo IA generativa como herramienta de aprendizaje y orientación durante el desarrollo de mis proyectos.
 
 Su función consiste en proporcionarme los requisitos del programa y explicarme los conceptos teóricos necesarios para que posteriormente pueda aplicarlos por mi cuenta.
 
@@ -251,9 +251,11 @@ Tiene expresamente prohibido proporcionarme código, soluciones de implementaci�
 
 Cuando me encuentro atascado en una fase avanzada del proyecto, le proporciono mi código para que me ayude a comprender los conceptos relacionados con los errores que estoy cometiendo. En el caso de errores más sencillos, como el uso de una variable incorrecta, únicamente debe señalar el fallo sin explicarme cómo corregirlo.
 
-El objetivo de esta metodología es desarrollar mi autonomía, razonamiento lógico y capacidad de resolución de problemas, utilizando la inteligencia artificial como herramienta educativa y no como sustituto de la programación.
+El objetivo de esta metodología es desarrollar mi autonomía, razonamiento lógico y capacidad de resolución de problemas, utilizando IA como herramienta educativa y no como sustituto de la programación.
 
-**Sobre la redacción de este README.** Las explicaciones técnicas del código se basan en el propio código del proyecto, y para redactarlas se ha utilizado Claude, que elaboró el borrador inicial a partir de mi código y que yo he revisado y adaptado. Las aportaciones personales, como las decisiones de implementación, las dificultades y las reflexiones, son mías y nacen de mi experiencia durante el desarrollo.
+**Sobre la redacción de este README.** Las explicaciones técnicas del código se basan en el propio código del proyecto, y para redactarlas se ha utilizado IA, que elaboró el borrador inicial a partir de mi código y que yo he revisado y adaptado. Las aportaciones personales, como las decisiones de implementación, las dificultades y las reflexiones, son mías y nacen de mi experiencia durante el desarrollo.
+
+**Modelos utilizados:** Claude (Sonnet 5.5).
 
 ## Autor
 
